@@ -3,7 +3,7 @@ mip: 26
 title: Reference Node Hardware and Bandwidth
 description: Reference hardware and bandwidth recommendations for Monad validators and full nodes
 author: QEDK (@qedk)
-discussions-to: 
+discussions-to: https://forum.monad.xyz/t/mip-26-reference-node-hardware-and-bandwidth/663
 status: Draft
 type: Informational
 created: 2026-11-30
@@ -19,7 +19,7 @@ A node below these values may still follow the chain. Benchmarks, gas pricing an
 
 ## Motivation
 
-Protocol changes already depend on a hardware baseline, and no MIP defines it. MIP-12 changed the vote pace and three block limits. It kept the load per second constant, but no guidance specifies a constant load.
+Protocol changes already depend on a hardware baseline, and no MIP defines it. [MIP-12](./MIP-12.md) changed the vote pace and three block limits. It kept the load per second constant, but no guidance specifies a constant load.
 
 The current values exist only as operator guidance outside the MIP process, where they can change without review - some of which describe the CPU by base clock speed, which may not correspond effectively to performance.
 
@@ -66,6 +66,21 @@ Validators and full nodes SHOULD meet or exceed the Reference Machine. The hardw
 | Consensus and OS storage | 500 GB NVMe, PCIe Gen4 x4 |
 
 NVMe drives SHOULD use SLC, MLC, or TLC flash with a DRAM cache, and SHOULD hold their rated throughput under continuous load without thermal throttling.
+
+### ISA
+
+The Reference Machine implements x86-64 at the `x86-64-v3` level.
+
+| Status | Extensions |
+| --- | --- |
+| Baseline, from x86-64-v2 | CMPXCHG16B, LAHF/SAHF, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 |
+| Baseline, from x86-64-v3 | AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, OSXSAVE |
+
+A node’s CPU SHOULD implement the whole baseline.
+
+A benchmark cited in a MIP SHOULD be taken with a build that targets the baseline and nothing above it. The MIP SHOULD name every extension outside the baseline that the measured code uses, whether that code path is selected at compile time or at run time.
+
+A change to the baseline is a change to a recommended value, and the notice period under Revision applies to it.
 
 ### Bandwidth
 
@@ -115,21 +130,6 @@ The specification names one machine, because benchmarks are reproducible against
 The 2 ns per gas figure is a budget for the whole block and not a bound on one core. Monad executes transactions in parallel, which is why the specification expects each MIP to state its assumption.
 
 The core count and the memory size are the values in current operator guidance. This draft simply carries them over.
-
-### ISA
-
-The Reference Machine implements x86-64 at the `x86-64-v3` level.
-
-| Status | Extensions |
-| --- | --- |
-| Baseline, from x86-64-v2 | CMPXCHG16B, LAHF/SAHF, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 |
-| Baseline, from x86-64-v3 | AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, OSXSAVE |
-
-A node’s CPU SHOULD implement the whole baseline.
-
-A benchmark cited in a MIP SHOULD be taken with a build that targets the baseline and nothing above it. The MIP SHOULD name every extension outside the baseline that the measured code uses, whether that code path is selected at compile time or at run time.
-
-A change to the baseline is a change to a recommended value, and the notice period under Revision applies to it.
 
 ### Storage
 
