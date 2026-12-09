@@ -78,7 +78,7 @@ These calls generally result in a “rough consensus” around what MIPs should 
 
 The following is the standardization process for all MIPs in all tracks:
 
-![MIP Status Diagram](../assets/MIP-1/process.jpg)
+![MIP Status Diagram](../assets/MIP-1/process.svg#themed)
 
 **Idea** - An idea that is pre-draft. This is not tracked within the MIP Repository.
 
