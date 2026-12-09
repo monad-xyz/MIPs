@@ -47,8 +47,9 @@
     .prose :is(pre, code)[class*="language-"]::selection,
     .prose :is(pre, code)[class*="language-"] ::selection { background: var(--mds-purple-800); }
 
-    /* figures are drawn for a white page, so give them one */
-    .prose img { padding: 12px; border-radius: 8px; background: var(--mds-white); }
+    /* figures are drawn for a white page, so give them one; a figure with
+       its own dark palette opts out with #themed on its src */
+    .prose img:not([src$="#themed"]) { padding: 12px; border-radius: 8px; background: var(--mds-white); }
 
     /* ds/buttons.css only vendors the light secondary button */
     .btn-secondary-light { background: var(--elev); color: var(--fg); box-shadow: 0 0 0 1px var(--bd2); }
