@@ -50,7 +50,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 | Name | Value |
 | --- | --- |
-| `VERIFY_SLHDSA_SHA2_128S_PRECOMPILE_ADDRESS` | `0x0000000000000000000000000000000000001002` |
+| `VERIFY_SLHDSA_SHA2_128S_PRECOMPILE_ADDRESS` | `0x0000000000000000000000000000000000001003` |
 | `PK_LEN` | `32` |
 | `SIG_LEN` | `7856` |
 | `GAS_BASE` | `30000` |
@@ -155,7 +155,7 @@ The context string is fixed to empty because a context field would need a length
 
 Low addresses are assigned by Ethereum, and the range from `0x100`, where `P256VERIFY` lives, is assigned by a separate process. Monad-specific precompiles start at `0x1000` with the staking precompile, followed by the reserve balance precompile of [MIP-4](MIP-4.md) at `0x1001`.
 
-Those two are stateful, dispatch on a Solidity selector, and accept `CALL` only. This precompile is stateless and takes raw bytes. Placing it at `0x1002` keeps it in Monad's range and is the next sequentially available address.
+Those two are stateful, dispatch on a Solidity selector, and accept `CALL` only. This precompile is stateless and takes raw bytes. Placing it at `0x1003` keeps it in Monad's range.
 
 ### Gas schedule
 
