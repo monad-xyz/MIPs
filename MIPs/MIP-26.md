@@ -60,7 +60,7 @@ Validators and full nodes SHOULD meet or exceed the Reference Machine. The hardw
 | --- | --- |
 | Deployment | Bare-metal, single tenant, no virtualization |
 | CPU | 16 physical cores, x86-64, SMT disabled, per-core performance of an AMD Ryzen 9 7950X or better |
-| ISA | `x86-64-v3` |
+| ISA | `x86-64-v3` or later with `SHA-NI` extensions |
 | Memory | 32 GB |
 | State storage | 2 TB NVMe, PCIe Gen4 x4 or better, dedicated to TrieDB as a raw block device with 512-byte LBA, no filesystem and no RAID |
 | Consensus and OS storage | 500 GB NVMe, PCIe Gen4 x4 |
@@ -69,12 +69,13 @@ NVMe drives SHOULD use SLC, MLC, or TLC flash with a DRAM cache, and SHOULD hold
 
 ### ISA
 
-The Reference Machine implements x86-64 at the `x86-64-v3` level.
+The Reference Machine implements x86-64 at the `x86-64-v3` level with `SHA-NI` extensions.
 
 | Status | Extensions |
 | --- | --- |
 | Baseline, from x86-64-v2 | CMPXCHG16B, LAHF/SAHF, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 |
 | Baseline, from x86-64-v3 | AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, OSXSAVE |
+| Baseline, extensions | SHA256RNDS2, SHA256MSG1, SHA256MSG2 |
 
 A node’s CPU SHOULD implement the whole baseline.
 
