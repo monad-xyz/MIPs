@@ -15,7 +15,7 @@ This MIP defines a Reference Load and a Reference Machine for Monad, and derives
 
 The Reference Machine is a bare-metal server with a 16-core CPU of AMD Ryzen 9 7950X class with SMT disabled, 32 GB of memory, a 2 TB NVMe drive dedicated to TrieDB and a 500 GB NVMe drive for consensus data and the operating system. Validators are recommended 400 Mbit/s of symmetric bandwidth at mean stake, scaled with stake. Full nodes are recommended 150 Mbit/s of symmetric bandwidth per secondary RaptorCast group.
 
-A node below these values may still follow the chain. Benchmarks, gas pricing and chain-parameter decisions in other MIPs are made against them.
+A node below these values may still follow the chain. Benchmarks, gas pricing and chain-parameter decisions in other MIPs are made against the Reference Machine.
 
 ## Motivation
 
@@ -27,7 +27,7 @@ A fixed baseline gives three groups something to work against:
 
 - MIP authors report benchmarks on one machine, so results from different proposals are comparable.
 - Reviewers can tell whether a parameter change raises the load on operators.
-- Operators buy hardware and bandwidth against the load the protocol permits, not against variable traffic.
+- Operators provision hardware and bandwidth against the load the protocol permits, not against variable traffic.
 
 ## Specification
 
@@ -172,8 +172,6 @@ For a full node, each secondary group delivers 139 Mbit/s and asks the node to f
 
 No backward compatibility issues. This MIP is informational and requires no client change.
 
-The hardware values equal current operator guidance. The bandwidth values are stricter than that guidance. Validator upload scales with stake and is 400 Mbit/s at the mean, against 300 Mbit/s. Full-node bandwidth is 150 Mbit/s per secondary RaptorCast group, against 100 Mbit/s.
-
 ## Security Considerations
 
 ### The limits are reachable
@@ -183,6 +181,8 @@ The Reference Load is not hypothetical. Anyone who pays for block space can hold
 ### UDP exposure
 
 RaptorCast runs over UDP, so unsolicited inbound traffic consumes bandwidth before a packet can be authenticated. Operators should treat the recommended bandwidth as a floor.
+
+## Open Questions
 
 ### Compatibility with MCP and Cadence
 
