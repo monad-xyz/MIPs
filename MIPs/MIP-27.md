@@ -267,7 +267,7 @@ No backward incompatibility is introduced. Addresses `0x1004` to `0x1006` hold n
 
 ## Test Cases
 
-The 81 vectors in `assets/MIP-XX/vectors.json` cover 27 cases for each precompile. Each entry gives the input, its SHA-256 digest, the gas available to the call, the call status, the return data and the gas consumed.
+The 81 vectors in [vectors.json](../assets/MIP-27/vectors.json) cover 27 cases for each precompile. Each entry gives the input, its SHA-256 digest, the gas available to the call, the call status, the return data and the gas consumed.
 
 Keys are derived with `ML-DSA.KeyGen_internal` (Algorithm 6) from the seed `SHA-256("MIP ML-DSA test key ML-DSA-44")` (and `-65`, `-87`). Signatures use deterministic signing, with `rnd` all zero. The 32-byte message `m` is `SHA-256("monad")`. Cases that say "case 1 with" change the case 1 input and nothing else.
 
@@ -317,7 +317,7 @@ NIST ACVP `sigVer` vectors and Wycheproof ML-DSA vectors are not yet included an
 
 ## Reference Implementation
 
-`assets/MIP-XX/mldsa_precompile_ref.py` is a Python reference implementation of the three precompiles.
+[mldsa_precompile_ref.py](../assets/MIP-27/mldsa_precompile_ref.py) is a Python reference implementation of the three precompiles.
 
 The precompile wrapper, with `verify` standing for FIPS 204 Algorithm 3 with the empty context. It returns the call status, the gas consumed and the return data:
 
@@ -347,8 +347,7 @@ def precompile(addr, data, gas_available):
     ok = verify(addr, pk, msg, sig)
     return True, cost, SUCCESS if ok else FAILURE
 ```
-
-`assets/MIP-XX/gen_vectors.py` regenerates `vectors.json` and cross-checks every vector against the two other verifiers.
+[gen_vectors.py](../assets/MIP-27/gen_vectors.py) regenerates [vectors.json](../assets/MIP-27/vectors.json) and cross-checks every vector against the two other verifiers.
 
 ## Security Considerations
 
