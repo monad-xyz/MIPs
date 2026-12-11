@@ -189,12 +189,6 @@ The precompiles activate on Monad Testnet and Monad Mainnet at the timestamps se
 
 ## Rationale
 
-### Standard encodings, no EVM-specific variant
-
-EIP-8051 takes a 20,512-byte pre-expanded public key and adds a Keccak-based variant, ML-DSA-ETH. Both help a verifier written in EVM bytecode and neither helps a native one. Both also break interoperability: HSMs, hardware wallets and cloud KMS products sign standard FIPS 204 only, and a 20,512-byte key takes 641 storage slots against 41 for the standard 1,312-byte key.
-
-This MIP takes the FIPS 204 encodings unmodified, so any conformant signer works as expected.
-
 ### Same interface as MIP-24, byte-compatible with EIP-8355
 
 The input layout, the 32-byte result and the never-revert rule are those of MIP-24. A contract that supports both schemes uses one call pattern and differs only in address and lengths.
@@ -215,7 +209,7 @@ Relative to `ECRECOVER` the precompiles cost about half as much. In absolute gas
 
 ### Three parameter sets at three addresses
 
-All three sets are included because the marginal cost is small and demand is split. ML-DSA-44 has the smallest signatures and is what Ethereum-side proposals target, ML-DSA-65 is the common general-purpose default, and ML-DSA-87 is what CNSA 2.0 requires. The verifier code is shared and differs only in constants.
+All three sets are included because the marginal cost is small and demand is split. ML-DSA-44 has the smallest signatures, ML-DSA-65 is the common general-purpose default, and ML-DSA-87 is what CNSA 2.0 requires. Ethereum-side proposals are split as well: EIP-8355 specifies all three sets, and EIP-8051 specifies ML-DSA-65 and ML-DSA-87 only. The verifier code is shared and differs only in constants.
 
 Separate addresses give each set a fixed input shape and base cost. A selector byte at a single address would add a parsing branch and a new failure mode for no benefit.
 
@@ -311,7 +305,7 @@ SHA-256 digests of the case 1 inputs:
 | `VERIFY_MLDSA65` | 5,293 | `9be67ac18722aabe49af030080432e78e083874e2652a08eaa196d7d25d27e2c` |
 | `VERIFY_MLDSA87` | 7,251 | `e16d2f98f74a22e8d782acaa8f9926620db99bfad49cfb3ec143e4891c25b75c` |
 
-The 48 vectors of the previous revision were reproduced by three independent verifiers: the reference implementation below, `dilithium-py` 1.5.1, and the Rust `backbone-ml-dsa` 0.2.0 crate.
+Three independent verifiers agree on every vector that reaches signature verification, 23 cases for each precompile: the reference implementation below, `dilithium-py` 1.5.1, and the Rust `backbone-ml-dsa` 0.2.0 crate. Cases 14, 15, 25 and 27 are decided by input length or gas before any verification, so only the reference implementation applies to them.
 
 NIST ACVP `sigVer` vectors and Wycheproof ML-DSA vectors are not yet included and should be added before Review. Where one covers the same condition as a case above, it should be listed beside that case by its `tcId`, as MIP-24 does for SLH-DSA.
 
@@ -347,7 +341,7 @@ def precompile(addr, data, gas_available):
     ok = verify(addr, pk, msg, sig)
     return True, cost, SUCCESS if ok else FAILURE
 ```
-[gen_vectors.py](../assets/MIP-27/gen_vectors.py) regenerates [vectors.json](../assets/MIP-27/vectors.json) and cross-checks every vector against the two other verifiers.
+[gen_vectors.py](../assets/MIP-27/gen_vectors.py) regenerates [vectors.json](../assets/MIP-27/vectors.json) and repeats the cross-checks against the two other verifiers.
 
 ## Security Considerations
 
