@@ -3,7 +3,7 @@ mip: 27
 title: ML-DSA Verification Precompiles
 description: Add precompiles that verify FIPS 204 ML-DSA signatures at all three parameter sets
 author: QEDK (@qedk)
-discussions-to: TBA
+discussions-to: https://forum.monad.xyz/t/mip-27-ml-dsa-verification-precompiles/677
 status: Draft
 type: Standards Track
 category: Core
@@ -201,7 +201,7 @@ The input layout, the 32-byte result and the never-revert rule are those of MIP-
 
 The input and output are also byte-identical to EIP-8355, which proposes the same three verifiers for Ethereum, so a verifier contract ports by changing an address constant. This MIP differs from it in three ways:
 
-- **Addresses.** `0x1004` to `0x1006` in place of `0x12` to `0x14`. MIP-25 places a precompile specified by a MIP in the Monad precompile range.
+- **Addresses.** `0x1004` to `0x1006` in place of `0x12` to `0x14`. [MIP-25](./MIP-25.md) places a precompile specified by a MIP in the Monad precompile range.
 - **Gas constants.** The base is 6,000, 10,000 and 15,000 gas in place of 6,500, 9,000 and 13,500, and the per-word charge is 16 in place of 6. Both are set from measurements against Monad's `ECRECOVER` (see § Gas).
 - **AVX2.** The Monad client requires AVX2, so the constants price a vectorised verifier. That is why the precompiles cost less here relative to `ECRECOVER`.
 
