@@ -372,6 +372,10 @@ function verifyMLDSA44(bytes calldata pubkey, bytes calldata signature, bytes ca
 
 The precompile verifies under the empty context and adds no domain separation. Callers must bind the chain ID, the verifying contract and a nonce into the message. A key that also signs under the empty context elsewhere can have those signatures replayed.
 
+### Signature malleability
+
+FIPS 204 signing is hedged by default: every signature mixes in fresh randomness, so signing one message twice gives two different valid signatures. The holder of a key can produce any number of them, and a verifier cannot tell whether a signer used the deterministic variant. Contracts must not use the signature bytes, or a hash of them, as a unique identifier or nullifier for a message. Replay protection belongs in the message, as a nonce.
+
 ### Choice of parameter set
 
 All three parameter sets rest on lattice assumptions, which are younger and less studied than hash security. Accounts holding long-lived value should keep an independent recovery path, for example an SLH-DSA key verified with the MIP-24 precompile.
