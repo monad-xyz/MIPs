@@ -60,7 +60,8 @@ Validators and full nodes SHOULD meet or exceed the Reference Machine. The hardw
 | --- | --- |
 | Deployment | Bare-metal, single tenant, no virtualization |
 | CPU | 16 physical cores, x86-64, SMT disabled, per-core performance of an AMD Ryzen 9 7950X or better |
-| ISA | `x86-64-v3` or later with `SHA-NI` extensions |
+| Microarchitecture | AMD Zen 4 or later, or Intel Ice Lake or later with AVX-512 |
+| ISA | `x86-64-v4` with `SHA-NI` extensions |
 | Memory | 32 GB |
 | State storage | 2 TB NVMe, PCIe Gen4 x4 or better, dedicated to TrieDB as a raw block device with 512-byte LBA, no filesystem and no RAID |
 | Consensus and OS storage | 500 GB NVMe, PCIe Gen4 x4 |
@@ -69,15 +70,16 @@ NVMe drives SHOULD use SLC, MLC, or TLC flash with a DRAM cache, and SHOULD hold
 
 ### ISA
 
-The Reference Machine implements x86-64 at the `x86-64-v3` level with `SHA-NI` extensions.
+The Reference Machine implements x86-64 at the `x86-64-v4` level with `SHA-NI` extensions.
 
 | Status | Extensions |
 | --- | --- |
 | Baseline, from x86-64-v2 | CMPXCHG16B, LAHF/SAHF, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 |
 | Baseline, from x86-64-v3 | AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, OSXSAVE |
+| Baseline, from x86-64-v4 | AVX512F, AVX512BW, AVX512CD, AVX512DQ, AVX512VL |
 | Baseline, extensions | SHA256RNDS2, SHA256MSG1, SHA256MSG2 |
 
-A node’s CPU SHOULD implement the whole baseline.
+A node’s CPU SHOULD implement the whole baseline. AMD CPUs implement it from Zen 4 onward. Intel CPUs implement it from Ice Lake onward, except those without AVX-512. The Core CPUs from Alder Lake to Arrow Lake and the E-core Xeons have no AVX-512 and are below the baseline.
 
 A benchmark cited in a MIP SHOULD be taken with a build that targets the baseline and nothing above it. The MIP SHOULD name every extension outside the baseline that the measured code uses, whether that code path is selected at compile time or at run time.
 
@@ -131,6 +133,12 @@ The specification names one machine, because benchmarks are reproducible against
 The 2 ns per gas figure is a budget for the whole block and not a bound on one core. Monad executes transactions in parallel, which is why the specification expects each MIP to state its assumption.
 
 The core count and the memory size are the values in current operator guidance. This draft simply carries them over.
+
+### ISA
+
+- **Level.** The Ryzen 9 7950X is a Zen 4 CPU and implements `x86-64-v4` with SHA-NI, so the baseline is the level of the reference part and not one below it.
+- **Microarchitectures.** Zen 4 is the first AMD microarchitecture with AVX-512. On Intel servers, Skylake to Cooper Lake have AVX-512 without SHA-NI, and Ice Lake is the first with both.
+- **Coverage.** In the survey of 167 validator nodes in [MIP-24](./MIP-24.md), 98% run Zen 4 or Zen 5 and implement the baseline. The 2% on Zen 3 have SHA-NI and no AVX-512, so they are below it. No surveyed node runs an Intel CPU.
 
 ### Storage
 
