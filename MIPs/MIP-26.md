@@ -74,12 +74,11 @@ The Reference Machine implements x86-64 at the `x86-64-v4` level with `SHA-NI` e
 
 | Status | Extensions |
 | --- | --- |
-| Baseline, from x86-64-v2 | CMPXCHG16B, LAHF/SAHF, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 |
 | Baseline, from x86-64-v3 | AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, OSXSAVE |
 | Baseline, from x86-64-v4 | AVX512F, AVX512BW, AVX512CD, AVX512DQ, AVX512VL |
 | Baseline, extensions | SHA256RNDS2, SHA256MSG1, SHA256MSG2 |
 
-A node’s CPU SHOULD implement the whole baseline. AMD CPUs implement it from Zen 4 onward. Intel CPUs implement it from Ice Lake onward, except those without AVX-512. The Core CPUs from Alder Lake to Arrow Lake and the E-core Xeons have no AVX-512 and are below the baseline.
+A node’s CPU SHOULD implement the whole baseline. AMD CPUs implement it from Zen 4 onward. Intel CPUs implement it from Ice Lake onward, except those without AVX-512.
 
 A benchmark cited in a MIP SHOULD be taken with a build that targets the baseline and nothing above it. The MIP SHOULD name every extension outside the baseline that the measured code uses, whether that code path is selected at compile time or at run time.
 
@@ -138,7 +137,6 @@ The core count and the memory size are the values in current operator guidance. 
 
 - **Level.** The Ryzen 9 7950X is a Zen 4 CPU and implements `x86-64-v4` with SHA-NI, so the baseline is the level of the reference part and not one below it.
 - **Microarchitectures.** Zen 4 is the first AMD microarchitecture with AVX-512. On Intel servers, Skylake to Cooper Lake have AVX-512 without SHA-NI, and Ice Lake is the first with both.
-- **Coverage.** In the survey of 167 validator nodes in [MIP-24](./MIP-24.md), 98% run Zen 4 or Zen 5 and implement the baseline. The 2% on Zen 3 have SHA-NI and no AVX-512, so they are below it. No surveyed node runs an Intel CPU.
 
 ### Storage
 
