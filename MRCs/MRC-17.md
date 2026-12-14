@@ -4,7 +4,7 @@ title: PropAMM Router Interface
 description: Minimal routing interface for proprietary AMMs
 author: Category Labs (@category-labs)
 discussions-to: https://forum.monad.xyz/t/mrc-17-propamm-routing-interface/
-status: Draft
+status: Review
 type: Standards Track
 category: MRC
 created: 2026-09-28
