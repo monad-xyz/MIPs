@@ -93,6 +93,22 @@ Some features could potentially be implemented either as new opcodes or as preco
 
 The opcode `0xAE` is currently invalid in both Ethereum and Monad. Since `JUMPDEST` analysis is unaffected by `EXTENSION`, no existing code behavior changes.
 
+## Test Cases
+
+Each case runs the code as a whole program with 100,000 gas. "Halts" means an exceptional halt that consumes all remaining gas. T1 and T2 use selectors that no MIP assigns.
+
+| # | Code (hex) | Disassembly | Expected |
+| --- | --- | --- | --- |
+| T1 | `AE 02` | `EXTENSION 0x02` | Halts, as `INVALID` would |
+| T2 | `AE FF` | `EXTENSION 0xFF` | Halts, as `INVALID` would |
+| T3 | `AE 5B` | `EXTENSION 0x5B` | Halts: excluded selector |
+| T4 | `AE 60` | `EXTENSION 0x60` | Halts: excluded selector |
+| T5 | `AE 7F` | `EXTENSION 0x7F` | Halts: excluded selector |
+| T6 | `AE` | `EXTENSION` | Halts: no selector |
+| T7 | `5F AE` | `PUSH0 EXTENSION` | Halts: no selector |
+| T8 | `60 04 56 AE 5B 00` | `PUSH1 4 JUMP EXTENSION JUMPDEST STOP` | Succeeds: offset 4 is a valid `JUMPDEST` |
+| T9 | `60 05 56 AE 60 5B 00` | `PUSH1 5 JUMP EXTENSION PUSH1 0x5B STOP` | Halts: offset 5 is `PUSH1` data, not a valid `JUMPDEST` |
+
 ## Security Considerations
 
 Because `JUMPDEST` analysis is unaffected by `EXTENSION`, the risks associated with divergent jump analysis between Monad and Ethereum are mitigated. On both chains, `0xAE` followed by `0x5B` results in the `0x5B` remaining a valid jump destination.
