@@ -117,6 +117,58 @@ A trailing `EXTENSION` byte has no selector and must halt exceptionally, as [MIP
 
 `JUMPDEST` analysis is unaffected.
 
+## Test Cases
+
+"Halts" means an exceptional halt that consumes all remaining gas. `S0`, `S1`, ... stand for `sender(F_0)`, `sender(F_1)`, ..., so `S0` is the transaction origin.
+
+### Single Frame
+
+In S1 to S10 the code is followed by `5F 52 60 20 5F F3` (`PUSH0 MSTORE PUSH1 32 PUSH0 RETURN`), so the frame returns the top stack item.
+
+| # | Depth `d` | Code (hex) | Disassembly | Returns |
+| --- | --- | --- | --- | --- |
+| S1 | 5 | `AE 00` | `CALLSTACKDEPTH` | 5 |
+| S2 | 3 | `5F AE 01` | `PUSH0 CALLERN` | `S3`, the value of `CALLER` |
+| S3 | 3 | `60 01 AE 01` | `PUSH1 1 CALLERN` | `S2` |
+| S4 | 3 | `60 02 AE 01` | `PUSH1 2 CALLERN` | `S1` |
+| S5 | 3 | `60 03 AE 01` | `PUSH1 3 CALLERN` | `S0`, the value of `ORIGIN` |
+| S6 | 3 | `60 04 AE 01` | `PUSH1 4 CALLERN` | 0 |
+| S7 | 3 | `68 01 00 00 00 00 00 00 00 00 AE 01` | `PUSH9 0x010000000000000000 CALLERN` | 0 |
+| S8 | 3 | `7F`, 32 bytes of `FF`, `AE 01` | `PUSH32 0xFF...FF CALLERN` | 0 |
+| S9 | 1024 | `AE 00` | `CALLSTACKDEPTH` | 1024 |
+| S10 | 1024 | `61 04 00 AE 01` | `PUSH2 1024 CALLERN` | `S0` |
+
+### Gas and Stack
+
+| # | Code (hex) | Disassembly | Gas | Expected |
+| --- | --- | --- | --- | --- |
+| G1 | `AE 00` | `CALLSTACKDEPTH` | 2 | Succeeds with 0 gas left |
+| G2 | `AE 00` | `CALLSTACKDEPTH` | 1 | Halts: out of gas |
+| G3 | `5F AE 01` | `PUSH0 CALLERN` | 4 | Succeeds with 0 gas left |
+| G4 | `5F AE 01` | `PUSH0 CALLERN` | 3 | Halts: out of gas |
+| G5 | `AE 01` | `CALLERN` | 100,000 | Halts: stack underflow |
+| G6 | 1024 bytes of `5A`, `AE 00` | `GAS` 1024 times, `CALLSTACKDEPTH` | 100,000 | Halts: stack overflow |
+| G7 | 1024 bytes of `5A`, `AE 01` | `GAS` 1024 times, `CALLERN` | 100,000 | Succeeds |
+| G8 | `AE` | `EXTENSION` | 100,000 | Halts: an `EXTENSION` byte at the end of code has no selector, so it is not `CALLSTACKDEPTH` |
+
+### Call Frames
+
+Account `O` sends a transaction to contract `A`. `A` then:
+
+1. executes `DELEGATECALL` to `B`, whose code executes `CALL` to `D`;
+2. executes `CREATE`, which runs the init code of a new contract `E`;
+3. executes `CALL` to `C`.
+
+The code of `C` and `D`, and the init code of `E`, record these values:
+
+| Frame | `CALLSTACKDEPTH` | `CALLERN(0)` | `CALLERN(1)` | `CALLERN(2)` |
+| --- | --- | --- | --- | --- |
+| `D` | 2 | `A` | `O` | `O` |
+| `E` | 1 | `A` | `O` | 0 |
+| `C` | 1 | `A` | `O` | 0 |
+
+`D` sees `O` twice because `B` runs in a `DELEGATECALL` frame, where `CALLER` is `O`. `C` is at the same depth as that earlier `DELEGATECALL` frame, but `CALLERN(0)` in `C` is `C`'s own caller `A`.
+
 ## Security Considerations
 
 ### Authorization
