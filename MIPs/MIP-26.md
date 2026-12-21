@@ -4,7 +4,7 @@ title: Reference Node Hardware and Bandwidth
 description: Reference hardware and bandwidth recommendations for Monad validators and full nodes
 author: QEDK (@qedk)
 discussions-to: https://forum.monad.xyz/t/mip-26-reference-node-hardware-and-bandwidth/663
-status: Draft
+status: Review
 type: Informational
 created: 2026-11-30
 ---
