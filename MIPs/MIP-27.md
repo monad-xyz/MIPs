@@ -4,7 +4,7 @@ title: ML-DSA Verification Precompiles
 description: Add precompiles that verify FIPS 204 ML-DSA signatures at all three parameter sets
 author: QEDK (@qedk)
 discussions-to: https://forum.monad.xyz/t/mip-27-ml-dsa-verification-precompiles/677
-status: Draft
+status: Review
 type: Standards Track
 category: Core
 created: 2026-12-04
